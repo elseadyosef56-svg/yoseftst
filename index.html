@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>YOSEF TST – الجيل القادم في ليبيا</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #071826 0, #02030a 45%, #000 100%);
+      color: #f5f5f5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    /* شريط أعلى */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      color: #9ca3af;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      font-size: 0.8rem;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+    }
+
+    /* هيدر */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 2rem;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .top-bar {
+        flex-direction: column;
+        gap: .5rem;
+      }
+    }
+
+    .logo-main {
+      font-size: clamp(3rem, 7vw, 4.8rem);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+      text-shadow: 0 0 18px rgba(59,130,246,.4);
+    }
+    .logo-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.25rem 0.9rem;
+      margin-top: 0.3rem;
+      border-radius: 999px;
+      border: 1px solid #22d3ee;
+      color: #22d3ee;
+      font-weight: 600;
+      font-size: 0.9rem;
+      background: radial-gradient(circle at top, #022c3a, #020617);
+      box-shadow: 0 0 12px rgba(6,182,212,0.35);
+    }
+
+    .hero-sub {
+      margin-top: 1.5rem;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+    .hero-sub span {
+      color: #22d3ee;
+    }
+    .hero-desc {
+      margin-top: 0.7rem;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #9ca3af;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.2rem;
+    }
+    .badge {
+      font-size: 0.78rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.6);
+      color: #e5e7eb;
+      background: linear-gradient(135deg, rgba(15,23,42,0.8), rgba(15,23,42,0.3));
+    }
+
+    .hero-cta {
+      margin-top: 1.6rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: flex-start;
+    }
+    @media (max-width: 900px) {
+      .hero-cta { justify-content: center; }
+    }
+
+    .btn-primary {
+      padding: 0.7rem 1.8rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #0ea5e9, #22c55e);
+      color: #0b1020;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 10px 25px rgba(34,197,94,0.4);
+      transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+      box-shadow: 0 18px 40px rgba(34,197,94,0.55);
+    }
+
+    .btn-ghost {
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.7);
+      background: transparent;
+      color: #e5e7eb;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: background .15s ease, border-color .15s ease, color .15s ease;
+    }
+    .btn-ghost:hover {
+      background: rgba(15,23,42,0.8);
+      border-color: #22d3ee;
+      color: #e0f2fe;
+    }
+
+    /* كروت الأقسام */
+    .sections-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    @media (max-width: 900px) {
+      .sections-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: radial-gradient(circle at top, #020617, #020617 40%, #020617);
+      border-radius: 1.2rem;
+      padding: 1.4rem 1.2rem;
+      border: 1px solid rgba(148,163,184,0.5);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease, background .15s ease;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at top, rgba(56,189,248,0.12), transparent 60%);
+      opacity: 0;
+      transition: opacity .2s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #22d3ee;
+      box-shadow: 0 18px 45px rgba(15,23,42,0.9);
+    }
+    .card:hover::before { opacity: 1; }
+
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 0.8rem;
+    }
+    .card-icon.connect { background: rgba(59,130,246,0.12); }
+    .card-icon.hub { background: rgba(168,85,247,0.14); }
+    .card-icon.academy { background: rgba(45,212,191,0.14); }
+
+    .card-title {
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      font-size: 1rem;
+    }
+    .card-sub {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-bottom: 0.5rem;
+    }
+    .card-link {
+      font-size: 0.8rem;
+      color: #22d3ee;
+    }
+
+    /* تذييل */
+    footer {
+      border-top: 1px solid rgba(31,41,55,0.9);
+      padding: 0.9rem 1.5rem 1.1rem;
+      font-size: 0.78rem;
+      color: #6b7280;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: radial-gradient(circle at bottom, #020617, #000);
+    }
+    .footer-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .footer-tag {
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(55,65,81,0.9);
+      font-size: 0.72rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="top-bar">
+      <div>YOSEF TST // ليبيا – عين زارة، طرابلس</div>
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        SYSTEM ONLINE 2026
+      </div>
+    </div>
+
+    <section class="hero">
+      <div>
+        <div class="logo-main">YOSEF</div>
+        <div class="logo-tag">TST – Libyan Tech &amp; AI</div>
+
+        <p class="hero-sub">
+          الجيل القادم في ليبيا: <span>بوابتك نحو المستقبل</span>
+        </p>
+        <p class="hero-desc">
+          منصة شخصية من يوسف الصيد، مبرمج ليبي وباحث في تكنولوجيا المعلومات والذكاء الاصطناعي، تربط بين
+          البرمجة، السايبر سيكيوريتي، البنية التحتية، وتصميم التجارب البصرية. هنا ندمج قوة الذكاء الاصطناعي
+          مع الهندسة الإبداعية لصناعة واقع تقني جديد في ليبيا.
+        </p>
+
+        <div class="hero-badges">
+          <span class="badge">AI Systems &amp; Automation</span>
+          <span class="badge">Cybersecurity &amp; IT Infrastructure</span>
+          <span class="badge">Web &amp; Cloud Solutions</span>
+          <span class="badge">Libya First – Global Standards</span>
+        </div>
+
+        <div class="hero-cta">
+          <a href="#connect">
+            <button class="btn-primary">
+              ابدأ الاتصال
+            </button>
+          </a>
+          <a href="#academy">
+            <button class="btn-ghost">
+              استكشف الأكاديمية
+            </button>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <!-- يمكن لاحقًا استبدال هذا بصورة ثلاثية الأبعاد أو رسم من Figma -->
+        <img src="https://images.pexels.com/photos/5865709/pexels-photo-5865709.jpeg?auto=compress&cs=tinysrgb&w=800"
+             alt="Tech Future"
+             style="width:100%; border-radius:1.4rem; border:1px solid rgba(148,163,184,0.4); box-shadow:0 18px 50px rgba(15,23,42,0.9);">
+      </div>
+    </section>
+
+    <section class="sections-grid">
+      <a id="connect" href="https://wa.me/218915166502" target="_blank" class="card">
+        <div class="card-icon connect">✉️</div>
+        <div class="card-title">CONNECT</div>
+        <div class="card-sub">تواصل معنا</div>
+        <div class="card-link">اضغط هنا لفتح الواتساب مباشرة</div>
+      </a>
+
+      <a href="#techhub" class="card">
+        <div class="card-icon hub">🧠</div>
+        <div class="card-title">TECH HUB</div>
+        <div class="card-sub">المحور التقني</div>
+        <div class="card-link">مقالات، مشاريع، وأفكار حول الذكاء الاصطناعي والبنية التحتية والشبكات.</div>
+      </a>
+
+      <a id="academy" href="#academy" class="card">
+        <div class="card-icon academy">📚</div>
+        <div class="card-title">ACADEMY</div>
+        <div class="card-sub">الأكاديمية والتدريب</div>
+        <div class="card-link">مسارات تعليم ذاتي، ودورات مجانية، وخطط تدريب للشباب في ليبيا.</div>
+      </a>
+    </section>
+  </div>
+
+  <footer>
+    <div>© 2026 YOSEF TST – كل الحقوق محفوظة.</div>
+    <div class="footer-tags">
+      <span class="footer-tag">INNOVATION FOR LIBYA</span>
+      <span class="footer-tag">AI &amp; CYBERSECURITY</span>
+      <span class="footer-tag">BUILT BY A LIBYAN PROGRAMMER</span>
+    </div>
+  </footer>
+
+</body>
+</html>
